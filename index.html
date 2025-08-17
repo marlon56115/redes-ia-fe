@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>¿Quién controla tu feed?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+
+    h1 {
+      color: #d6336c;
+    }
+
+    .buttons {
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #0077cc;
+      color: white;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    #feed {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>¿Quién controla tu feed?</h1>
+  <p>Elegí lo que te gusta y mirá cómo el "algoritmo" empieza a mostrarte solo más de lo mismo.</p>
+
+  <div class="buttons">
+    <button onclick="like('futbol')">⚽ Fútbol</button>
+    <button onclick="like('makeup')">💄 Maquillaje</button>
+    <button onclick="like('biblia')">📖 Biblia</button>
+    <button onclick="like('conspiraciones')">🛸 Conspiraciones</button>
+  </div>
+
+  <div id="feed">
+    <h3>Recomendaciones para vos:</h3>
+    <ul id="feedList">
+      <li>Tu feed aparecerá aquí...</li>
+    </ul>
+  </div>
+
+  <script>
+    let interests = {};
+
+    const content = {
+      futbol: [
+        '⚽ Top 10 goles de la historia',
+        '🏆 La historia de Messi',
+        '🔥 Fútbol callejero en Brasil',
+        '📺 Análisis de partidos en YouTube',
+        '🤔 ¿Messi o Cristiano?'
+      ],
+      makeup: [
+        '💄 Tendencias de maquillaje 2025',
+        '🎨 Tutorial de smoky eyes',
+        '🙈 Errores comunes al maquillarse',
+        '🛍️ Review de productos de belleza',
+        '✨ Tips para piel radiante'
+      ],
+      biblia: [
+        '📖 Devocional de hoy',
+        '🙏 Versículos para tiempos difíciles',
+        '🎙️ Predica sobre ansiedad',
+        '💡 5 razones para confiar en Dios',
+        '📚 Historias bíblicas para jóvenes'
+      ],
+      conspiraciones: [
+        '🛸 La verdad sobre la luna',
+        '👁️‍🗨️ Los Illuminati en la Biblia',
+        '🧠 ¿Nos escuchan los celulares?',
+        '🌍 Teorías locas que parecen reales',
+        '🤖 El Anticristo y la tecnología'
+      ]
+    };
+
+    function like(topic) {
+      interests[topic] = (interests[topic] || 0) + 1;
+      updateFeed();
+    }
+
+    function updateFeed() {
+      let feed = [];
+      Object.keys(interests).forEach(topic => {
+        for (let i = 0; i < interests[topic]; i++) {
+          const items = content[topic];
+          const randomItem = items[Math.floor(Math.random() * items.length)];
+          feed.push(randomItem);
+        }
+      });
+
+      const feedList = document.getElementById('feedList');
+      feedList.innerHTML = '';
+      feed.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        feedList.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>
