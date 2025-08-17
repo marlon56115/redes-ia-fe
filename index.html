@@ -2,134 +2,275 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>¿Quién controla tu feed?</title>
+  <title>¿Quién alimenta tu mente?</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      padding: 30px;
-      background-color: #f5f5f5;
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fafafa;
       color: #333;
     }
 
-    h1 {
-      color: #d6336c;
+    header {
+      background-color: #ff3e6c;
+      color: white;
+      padding: 20px;
+      text-align: center;
     }
 
-    .buttons {
-      margin-bottom: 20px;
+    .choices {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 20px;
+      gap: 10px;
     }
 
-    button {
-      padding: 12px 20px;
-      margin: 10px;
+    .choices button {
       font-size: 16px;
+      padding: 10px 20px;
       border: none;
+      background-color: #007bff;
+      color: white;
       border-radius: 6px;
       cursor: pointer;
-      background-color: #0077cc;
-      color: white;
-      transition: background-color 0.2s;
+      transition: background 0.2s;
     }
 
-    button:hover {
-      background-color: #005fa3;
+    .choices button:hover {
+      background-color: #0056b3;
     }
 
-    #feed {
-      background-color: white;
-      padding: 20px;
+    .counters {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .feed {
+      max-width: 800px;
+      margin: auto;
+      padding: 10px;
+    }
+
+    .card {
+      background: white;
       border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin: 20px 0;
+      padding: 15px;
+      animation: fadeIn 0.5s ease;
     }
 
-    ul {
-      list-style: none;
-      padding-left: 0;
+    .card h3 {
+      margin: 0;
+      font-size: 18px;
     }
 
-    li {
-      margin-bottom: 8px;
+    .message, .analysis, .reflection {
+      text-align: center;
+      margin-top: 20px;
+      padding: 0 20px;
+    }
+
+    .message {
+      color: red;
+      font-size: 18px;
+    }
+
+    .reflection {
+      font-style: italic;
+      color: #444;
+      margin-top: 30px;
+    }
+
+    .reset-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
 
-  <h1>¿Quién controla tu feed?</h1>
-  <p>Elegí lo que te gusta y mirá cómo el "algoritmo" empieza a mostrarte solo más de lo mismo.</p>
+<header>
+  <h1>¿Quién alimenta tu mente?</h1>
+</header>
 
-  <div class="buttons">
-    <button onclick="like('futbol')">⚽ Fútbol</button>
-    <button onclick="like('makeup')">💄 Maquillaje</button>
-    <button onclick="like('biblia')">📖 Biblia</button>
-    <button onclick="like('conspiraciones')">🛸 Conspiraciones</button>
-  </div>
+<div class="choices">
+  <button onclick="like('futbol')">⚽ Fútbol</button>
+  <button onclick="like('makeup')">💄 Maquillaje</button>
+  <button onclick="like('biblia')">📖 Biblia</button>
+  <button onclick="like('conspiraciones')">🛸 Conspiraciones</button>
+</div>
 
-  <div id="feed">
-    <h3>Recomendaciones para vos:</h3>
-    <ul id="feedList">
-      <li>Tu feed aparecerá aquí...</li>
-    </ul>
-  </div>
+<div class="counters" id="counters"></div>
 
-  <script>
-    let interests = {};
+<div class="feed" id="feed">
+  <p style="text-align:center;">Tu feed aparecerá aquí...</p>
+</div>
 
-    const content = {
-      futbol: [
-        '⚽ Top 10 goles de la historia',
-        '🏆 La historia de Messi',
-        '🔥 Fútbol callejero en Brasil',
-        '📺 Análisis de partidos en YouTube',
-        '🤔 ¿Messi o Cristiano?'
-      ],
-      makeup: [
-        '💄 Tendencias de maquillaje 2025',
-        '🎨 Tutorial de smoky eyes',
-        '🙈 Errores comunes al maquillarse',
-        '🛍️ Review de productos de belleza',
-        '✨ Tips para piel radiante'
-      ],
-      biblia: [
-        '📖 Devocional de hoy',
-        '🙏 Versículos para tiempos difíciles',
-        '🎙️ Predica sobre ansiedad',
-        '💡 5 razones para confiar en Dios',
-        '📚 Historias bíblicas para jóvenes'
-      ],
-      conspiraciones: [
-        '🛸 La verdad sobre la luna',
-        '👁️‍🗨️ Los Illuminati en la Biblia',
-        '🧠 ¿Nos escuchan los celulares?',
-        '🌍 Teorías locas que parecen reales',
-        '🤖 El Anticristo y la tecnología'
-      ]
+<div class="message" id="message"></div>
+<div class="analysis" id="analysis"></div>
+<div class="reflection" id="reflection"></div>
+
+<button class="reset-btn" onclick="resetFeed()">🔄 Reiniciar algoritmo</button>
+
+<script>
+  const interests = {};
+  const maxLimit = 4;
+
+  const content = {
+    futbol: [
+      'Top 10 goles del año',
+      'Messi: el GOAT',
+      'Fútbol callejero',
+      '¿Cristiano o Messi?',
+      'El fútbol como religión'
+    ],
+    makeup: [
+      'Tendencias de maquillaje 2025',
+      'Look natural en 5 minutos',
+      'Errores comunes al maquillarse',
+      'Maquillaje exprés para reuniones',
+      '¿Maquillaje y autoestima?'
+    ],
+    biblia: [
+      'Devocional: Dios está contigo',
+      'Versículos para la ansiedad',
+      'David y Goliat explicado',
+      '¿Qué dice la Biblia sobre redes?',
+      'Oración en tiempos difíciles'
+    ],
+    conspiraciones: [
+      '¿Llegamos a la luna?',
+      '¿Tu celular te escucha?',
+      'Los Illuminati en la Biblia',
+      'Inteligencia artificial y el fin',
+      'Códigos ocultos en la Biblia'
+    ]
+  };
+
+  function like(topic) {
+    interests[topic] = (interests[topic] || 0) + 1;
+    updateCounters();
+    updateFeed();
+    checkBubble();
+    analyzeUser();
+  }
+
+  function updateCounters() {
+    const counters = document.getElementById('counters');
+    let html = '';
+    for (let topic in interests) {
+      html += `${getEmoji(topic)} ${capitalize(topic)}: ${interests[topic]} &nbsp; `;
+    }
+    counters.innerHTML = html;
+  }
+
+  function updateFeed() {
+    const feed = document.getElementById('feed');
+    feed.innerHTML = '';
+    Object.keys(interests).forEach(topic => {
+      for (let i = 0; i < interests[topic]; i++) {
+        const post = randomItem(content[topic]);
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `<h3>${getEmoji(topic)} ${post}</h3>`;
+        feed.appendChild(card);
+      }
+    });
+  }
+
+  function checkBubble() {
+    const message = document.getElementById('message');
+    const reflection = document.getElementById('reflection');
+    message.innerHTML = '';
+    reflection.innerHTML = '';
+
+    for (let topic in interests) {
+      if (interests[topic] >= maxLimit) {
+        message.innerText = '⚠️ Estás atrapado en una burbuja de contenido. El algoritmo te está encerrando.';
+        reflection.innerText = '“Examinadlo todo; retened lo bueno.” – 1 Tesalonicenses 5:21\n\nLo que consumís... te está consumiendo. ¿Estás alimentando tu alma o tu algoritmo?';
+      }
+    }
+  }
+
+  function analyzeUser() {
+    const analysis = document.getElementById('analysis');
+    let strongest = '';
+    let max = 0;
+
+    for (let topic in interests) {
+      if (interests[topic] > max) {
+        max = interests[topic];
+        strongest = topic;
+      }
+    }
+
+    const nextPrediction = predictNextInterest();
+    const traits = {
+      futbol: 'energético, competitivo y visual',
+      makeup: 'creativo, estético y expresivo',
+      biblia: 'reflexivo, espiritual y profundo',
+      conspiraciones: 'curioso, analítico y desconfiado'
     };
 
-    function like(topic) {
-      interests[topic] = (interests[topic] || 0) + 1;
-      updateFeed();
+    if (strongest) {
+      analysis.innerHTML = `
+        <h3>🧠 El algoritmo piensa que:</h3>
+        <p>Tu mayor interés es <strong>${getEmoji(strongest)} ${capitalize(strongest)}</strong>.</p>
+        <p>Probablemente te interese pronto: <strong>${getEmoji(nextPrediction)} ${capitalize(nextPrediction)}</strong>.</p>
+        <p>Perfil estimado: sos ${traits[strongest]}.</p>
+      `;
+    } else {
+      analysis.innerHTML = '';
     }
+  }
 
-    function updateFeed() {
-      let feed = [];
-      Object.keys(interests).forEach(topic => {
-        for (let i = 0; i < interests[topic]; i++) {
-          const items = content[topic];
-          const randomItem = items[Math.floor(Math.random() * items.length)];
-          feed.push(randomItem);
-        }
-      });
+  function predictNextInterest() {
+    const topics = ['futbol', 'makeup', 'biblia', 'conspiraciones'];
+    return topics[Math.floor(Math.random() * topics.length)];
+  }
 
-      const feedList = document.getElementById('feedList');
-      feedList.innerHTML = '';
-      feed.forEach(item => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        feedList.appendChild(li);
-      });
+  function resetFeed() {
+    for (let topic in interests) {
+      interests[topic] = 0;
     }
-  </script>
+    document.getElementById('feed').innerHTML = '<p style="text-align:center;">Tu feed aparecerá aquí...</p>';
+    document.getElementById('counters').innerHTML = '';
+    document.getElementById('message').innerHTML = '';
+    document.getElementById('analysis').innerHTML = '';
+    document.getElementById('reflection').innerHTML = '';
+  }
+
+  function randomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function capitalize(str) {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+
+  function getEmoji(topic) {
+    return {
+      futbol: '⚽',
+      makeup: '💄',
+      biblia: '📖',
+      conspiraciones: '🛸'
+    }[topic] || '❓';
+  }
+</script>
 
 </body>
 </html>
